@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dodge the Team Lead</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">🏢 <span>Dodge the Team Lead</span></div>
+    <nav class="topbar-actions">
+      <button id="btn-leaderboard-nav" class="btn ghost" hidden>🏆 Leaderboard</button>
+      <button id="btn-howto" class="btn ghost">❓ How to Play</button>
+      <button id="btn-mute" class="btn ghost">🔊 Sound</button>
+    </nav>
+  </header>
+
+  <!-- CAUGHT BANNER -->
+  <div id="fired-banner" class="fired-banner" hidden>
+    <div class="fired-icon">🙅‍♀️</div>
+    <div class="fired-text">You're Fired!</div>
+  </div>
+
+  <!-- NAME ENTRY -->
+  <section id="view-name" class="view active">
+    <div class="card center-card">
+      <h1>Welcome to the Office</h1>
+      <p class="subtitle">Enter your name badge to clock in.</p>
+      <form id="form-name">
+        <input id="input-name" type="text" maxlength="20" placeholder="Your name" autocomplete="off" required />
+        <button type="submit" class="btn primary">Clock In →</button>
+      </form>
+      <button id="btn-view-leaderboard-1" class="btn link">View Leaderboard</button>
+    </div>
+  </section>
+
+  <!-- DIFFICULTY SELECT -->
+  <section id="view-difficulty" class="view">
+    <div class="card wide-card">
+      <h1>Choose Your Role</h1>
+      <p class="subtitle" id="greeting"></p>
+      <div id="difficulty-grid" class="difficulty-grid"></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="view-game" class="view">
+    <div class="game-wrap">
+      <div class="hud">
+        <div class="hud-item"><span class="hud-label">Player</span><span id="hud-name" class="hud-value"></span></div>
+        <div class="hud-item"><span class="hud-label">Role</span><span id="hud-difficulty" class="hud-value"></span></div>
+        <div class="hud-item"><span class="hud-label">Lives</span><span id="hud-lives" class="hud-value"></span></div>
+        <div class="hud-item"><span class="hud-label">Streak</span><span id="hud-streak" class="hud-value">0</span></div>
+        <div class="hud-item"><span class="hud-label">Suspects</span><span id="hud-flags" class="hud-value">0</span></div>
+        <div class="hud-item"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">0s</span></div>
+        <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      </div>
+      <div class="game-controls">
+        <button id="btn-restart" class="btn">🔄 Restart Round</button>
+        <button id="btn-change-difficulty" class="btn">↩ Change Role</button>
+        <button id="btn-flag-mode" class="btn toggle">🚩 Suspect Mode: OFF</button>
+        <button id="btn-undo-suspect" class="btn" disabled>↩️ Undo Suspect</button>
+      </div>
+      <div id="board" class="board"></div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="view-leaderboard" class="view">
+    <div class="card wide-card">
+      <h1>🏆 Leaderboard</h1>
+      <div class="leaderboard-controls">
+        <label for="filter-difficulty">Filter role:</label>
+        <select id="filter-difficulty">
+          <option value="all">All Roles</option>
+        </select>
+        <button id="btn-clear-leaderboard" class="btn danger">Clear Leaderboard</button>
+      </div>
+      <div class="table-wrap">
+        <table id="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Name</th><th>Role</th><th>Result</th><th>Score</th><th>Time</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+      <p id="leaderboard-empty" class="subtitle" hidden>No scores yet. Go clock in and play a round!</p>
+      <button id="btn-back-from-leaderboard" class="btn primary">Back</button>
+    </div>
+  </section>
+
+  <!-- RESULT MODAL -->
+  <div id="modal-result" class="modal-overlay" hidden>
+    <div id="confetti-layer" class="confetti-layer"></div>
+    <div class="modal-card">
+      <h2 id="result-title">Result</h2>
+      <p id="result-subtitle"></p>
+      <div class="result-stats">
+        <div><span>Time</span><strong id="result-time"></strong></div>
+        <div><span>Lives Left</span><strong id="result-lives"></strong></div>
+        <div><span>Best Streak</span><strong id="result-streak"></strong></div>
+        <div><span>Score</span><strong id="result-score"></strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-play-again" class="btn primary">Play Again (Same Role)</button>
+        <button id="btn-modal-change-difficulty" class="btn">Change Role</button>
+        <button id="btn-modal-leaderboard" class="btn">View Leaderboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="modal-howto" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <h2>How to Play</h2>
+      <ul class="howto-list">
+        <li>🖱️ Left-click a cell to reveal it. Numbers show how many <strong>Team Leads</strong> are hiding in adjacent cells.</li>
+        <li>🚩 Right-click (or toggle Suspect Mode on mobile) to mark a cell you suspect hides a Team Lead.</li>
+        <li>🙅‍♀️ You have <strong>one life</strong>. Reveal a Team Lead and the round ends immediately — you're fired!</li>
+        <li>🔥 Reveal <strong>5 safe cells in a row</strong> without hitting a Team Lead to build a streak for bonus score.</li>
+        <li>🎉 Reveal every safe cell on the floor to get promoted and win the round.</li>
+        <li>⏱️ Score rewards speed, your best streak, and clearing the whole floor — scaled by role difficulty.</li>
+      </ul>
+      <button id="btn-close-howto" class="btn primary">Got it</button>
+    </div>
+  </div>
+
+</div>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
